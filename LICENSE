@@ -1,13 +1,44 @@
 Copyright (c) 2026 MewDMA. All rights reserved.
 
-MewTools, its installer, its source code, its images and its documentation belong to MewDMA.
-You may download and use the released installer for your own setup. You may not copy,
-modify, redistribute, sell, sublicense or reverse engineer MewTools or any part of it
-without written permission from MewDMA.
+MewTools, its installer, its source code, its images and its documentation belong to MewDMA,
+apart from the third-party parts described below. You may download and use the released
+installer for your own setup. You may not copy, modify, redistribute, sell, sublicense or
+reverse engineer MewTools or any part of it that belongs to MewDMA without written permission
+from MewDMA.
 
-Third-party tools that MewTools downloads or bundles (such as OpenOCD, PCILeech, esptool
-and the FTDI, WCH and Silicon Labs drivers) and the open-source libraries built into
-MewTools keep their own licenses.
+Third-party parts
+
+The installer also contains open-source parts made by others. Each one keeps its own license,
+those licenses cover it instead of the terms above, and nothing in this file limits the rights
+they give you. THIRD_PARTY_NOTICES.txt, next to this file, lists every one of them with its
+full license text.
+
+The installer bundles WCH's build of OpenOCD for CH347 (openocd.exe, two of its configuration
+scripts and the libusb-1.0.dll and libhidapi-0.dll files it uses). MewTools runs it as a
+separate program to read and flash the card. OpenOCD is licensed under the GNU General Public
+License, version 2 or later, and libusb under the GNU Lesser General Public License, version 2.1
+or later. openocd.exe also has Jim Tcl built in, which is under a BSD-style license. MewTools
+ships these files unchanged from commit 4625b40a5e55e0f6ceff7ca528706a4f19906d1f of
+https://github.com/WCHSoftGroup/ch347, and the source code WCH published for its OpenOCD build
+is in the same commit:
+https://github.com/WCHSoftGroup/ch347/tree/4625b40a5e55e0f6ceff7ca528706a4f19906d1f/OpenOCD_SourceCode_CH347
+That folder doesn't include the Jim Tcl source. Its jimtcl folder points to commit
+9d8ccde662c66049b933f09e34b100628e02b769 of Jim Tcl:
+https://github.com/msteveb/jimtcl/tree/9d8ccde662c66049b933f09e34b100628e02b769
+The libusb-1.0.dll file is a libusb 1.0.26 development snapshot (file version 1.0.26.11793),
+which matches libusb commit c5aec6bd678cddfab87df35de2c133f51bc8cce9:
+https://github.com/libusb/libusb/tree/c5aec6bd678cddfab87df35de2c133f51bc8cce9
+The hidapi source is at https://github.com/libusb/hidapi.
+
+Written offer: for at least three years after MewDMA last distributes a MewTools version that
+includes OpenOCD, MewDMA will give anyone who asks a complete copy of the corresponding source
+code for the OpenOCD, Jim Tcl, libusb and hidapi files in that version, for no more than our
+cost of physically providing it. To ask, open a ticket in our Discord (https://discord.gg/mewdma)
+and say which MewTools version you have.
+
+MewTools can also download other programs and drivers when you ask for them, such as PCILeech,
+esptool and the FTDI, WCH and Silicon Labs drivers. They are not part of MewTools and come with
+their makers' own licenses.
 
 MewTools is provided as is, without any warranty. MewDMA is not liable for any damage
 that comes from using it.
